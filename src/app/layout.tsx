@@ -79,6 +79,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  // Google Search Console ownership verification tag
+  verification: {
+    google: "v6OYTUrHV3OIJyC6KyZXDJXugiEnDl0Xiu22aZ4_YuA",
+  },
   // Browser tab icon, Apple touch icon, and Google Search favicon
   icons: {
     icon: "/RTH_icon.jpeg",
