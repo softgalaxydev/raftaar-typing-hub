@@ -1,26 +1,59 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Enable class-based dark mode (.dark on <html>) instead of OS media query */
+@custom-variant dark (&:where(.dark, .dark *));
 
+/* Map Next.js Google font CSS variables to Tailwind font utilities */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans-ui), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: var(--font-mono-ui), "JetBrains Mono", ui-monospace, monospace;
+  --font-hindi: "Mangal", "Nirmala UI", var(--font-devanagari), "Noto Sans Devanagari", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Devanagari/Hindi font stack — prioritizes native Windows Mangal & Nirmala UI */
+.font-mangal {
+  font-family: "Mangal", "Nirmala UI", var(--font-devanagari), "Noto Sans Devanagari", sans-serif;
+}
+
+/* Serif font used on English passages for authentic govt exam paper feel */
+.font-exam-en {
+  font-family: var(--font-exam-en), "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+
+/* Smooth thin scrollbar for the reference passage box */
+.passage-scroll {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.35) transparent;
+}
+
+.passage-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.passage-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.passage-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+
+.passage-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 116, 139, 0.55);
+}
+
+/* Crisp subtle caret pulse inside passage display */
+@keyframes softPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-soft-pulse {
+  animation: softPulse 1.4s ease-in-out infinite;
 }
