@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import {
   Language,
@@ -178,11 +179,11 @@ export function TypingApp() {
     <div
       className={`flex flex-col ${
         isTypingView
-          ? "h-screen overflow-hidden bg-gradient-to-br from-slate-200 via-slate-100 to-indigo-100/70 dark:from-slate-950 dark:via-slate-950 dark:to-slate-950"
+          ? "h-screen overflow-hidden bg-linear-to-br from-slate-200 via-slate-100 to-indigo-100/70 dark:from-slate-950 dark:via-slate-950 dark:to-slate-950"
           : isDashboardView
-          ? "min-h-screen lg:h-screen lg:overflow-hidden bg-gradient-to-br from-slate-200 via-slate-100 to-indigo-100/70 dark:from-slate-950 dark:via-slate-950 dark:to-slate-950"
+          ? "min-h-screen lg:h-screen lg:overflow-hidden bg-linear-to-br from-slate-200 via-slate-100 to-indigo-100/70 dark:from-slate-950 dark:via-slate-950 dark:to-slate-950"
           : isTintedLightView
-          ? "min-h-screen bg-gradient-to-br from-slate-200 via-slate-100 to-indigo-100/60 dark:from-slate-950 dark:via-slate-950 dark:to-slate-950"
+          ? "min-h-screen bg-linear-to-br from-slate-200 via-slate-100 to-indigo-100/60 dark:from-slate-950 dark:via-slate-950 dark:to-slate-950"
           : "min-h-screen"
       }`}
     >
@@ -195,7 +196,7 @@ export function TypingApp() {
                 type="button"
                 onClick={goToHome}
                 aria-label="Go to Raftaar Typing Hub home"
-                className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 hover:scale-105 transition-transform cursor-pointer shrink-0"
+                className="w-9 h-9 rounded-xl bg-linear-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 hover:scale-105 transition-transform cursor-pointer shrink-0"
               >
                 <KeyboardIcon className="w-5 h-5" />
               </button>
@@ -401,6 +402,12 @@ export function TypingApp() {
               </span>
 
               <div className="inline-flex flex-wrap items-center justify-center gap-2">
+                <Link
+                  href="/about"
+                  className="inline-flex items-center rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/70 px-3 py-1 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors"
+                >
+                  About
+                </Link>
                 <a
                   href="https://dhivixa.blogspot.com/?m=1#about"
                   target="_blank"
@@ -408,17 +415,6 @@ export function TypingApp() {
                   className="inline-flex items-center gap-1 rounded-full border border-indigo-200 dark:border-slate-700 bg-indigo-50/70 dark:bg-slate-900/70 px-3 py-1 text-xs font-semibold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-slate-800 transition-colors"
                 >
                   Explore Our App
-                  <span aria-hidden="true" className="text-[11px] leading-none">
-                    ↗
-                  </span>
-                </a>
-                <a
-                  href="https://dhivixa.blogspot.com/?m=1#about"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/70 px-3 py-1 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors"
-                >
-                  Who We Are
                   <span aria-hidden="true" className="text-[11px] leading-none">
                     ↗
                   </span>
