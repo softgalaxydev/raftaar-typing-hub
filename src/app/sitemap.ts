@@ -6,7 +6,7 @@ export const dynamic = "force-static";
 // Uses NEXT_PUBLIC_SITE_URL when deployed with a custom domain; update fallback if needed.
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://raftaar-typing-hub.softgalaxydev.workers.dev";
+  "https://raftaar-typing-hub.pages.dev";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

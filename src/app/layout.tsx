@@ -35,7 +35,7 @@ const sourceSerif = Source_Serif_4({
 // Single source of truth for canonical & Open Graph URLs (set NEXT_PUBLIC_SITE_URL after deploy)
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://raftaar-typing-hub.softgalaxydev.workers.dev";
+  "https://raftaar-typing-hub.pages.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
