@@ -79,6 +79,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  // Browser tab icon, Apple touch icon, and Google Search favicon
+  icons: {
+    icon: "/RTH_icon.jpeg",
+    shortcut: "/RTH_icon.jpeg",
+    apple: "/RTH_icon.jpeg",
+  },
   openGraph: {
     type: "website",
     url: SITE_URL,
@@ -88,12 +94,19 @@ export const metadata: Metadata = {
     description:
       "Master Hindi and English typing free with 80 structured levels, real-time WPM & accuracy scoring, custom timers, and government exam practice passages.",
     locale: "en_IN",
+    images: [
+      {
+        url: "/RTH_icon.jpeg",
+        alt: "Raftaar Typing Hub",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Raftaar Typing Hub — Free Hindi & English Typing Test",
     description:
       "Free online Hindi & English typing test with 80 Beginner to Advance levels, WPM tracking, mistake breakdown & test history.",
+    images: ["/RTH_icon.jpeg"],
   },
   robots: {
     index: true,
