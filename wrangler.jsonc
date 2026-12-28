@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers Static Assets config for Next.js static export (`./out`)
+  "name": "raftaar-typing-hub",
+  "compatibility_date": "2025-05-01",
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
