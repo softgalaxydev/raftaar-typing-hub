@@ -6,7 +6,6 @@ import {
   CheckCircleIcon,
   ClockIcon,
   KeyboardIcon,
-  ShieldCheckIcon,
 } from "@/components/Icons";
 
 export const metadata: Metadata = {
@@ -147,65 +146,111 @@ export default function AboutPage() {
       <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
         {/* Hero Card */}
         <section className="rounded-3xl border-2 border-indigo-200/90 dark:border dark:border-slate-800 bg-white/95 dark:bg-slate-900/90 p-6 sm:p-9 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.16)] dark:shadow-none space-y-4">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 px-3 py-1 text-xs font-bold text-indigo-700 dark:text-indigo-300">
-            <ShieldCheckIcon className="w-3.5 h-3.5" />
-            100% Free • No Login Required
-          </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             About{" "}
             <span className="bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 bg-clip-text text-transparent">
               Raftaar Typing Hub
             </span>
           </h1>
-          <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed max-w-3xl">
-            Raftaar Typing Hub (also searched as{" "}
-            <strong className="font-semibold text-slate-900 dark:text-white">
+          <p className="text-[15px] sm:text-[17px] font-medium text-slate-600 dark:text-slate-300 leading-[1.78] tracking-[0.005em] max-w-3xl">
+            <strong className="font-bold text-slate-900 dark:text-white">
+              Raftaar Typing Hub
+            </strong>{" "}
+            is a free online Hindi &amp; English typing test and practice
+            platform created by{" "}
+            <strong className="font-bold text-indigo-700 dark:text-indigo-400">
+              Dhivixa Technologies
+            </strong>{" "}
+            &amp; also searched as{" "}
+            <strong className="font-bold text-slate-900 dark:text-white">
               Raftar Typing Hub
             </strong>{" "}
             /{" "}
-            <strong className="font-semibold text-slate-900 dark:text-white">
+            <strong className="font-bold text-slate-900 dark:text-white">
               RaftaarTypingHub
             </strong>
-            ) is a free online Hindi &amp; English typing test and practice
-            platform created by{" "}
-            <strong className="font-semibold text-indigo-700 dark:text-indigo-400">
-              Dhivixa Technologies
-            </strong>
             . Whether you type{" "}
-            <strong className="font-semibold text-slate-900 dark:text-white">
+            <strong className="font-bold text-slate-900 dark:text-white">
               Raftaar Typing
             </strong>{" "}
             or{" "}
-            <strong className="font-semibold text-slate-900 dark:text-white">
+            <strong className="font-bold text-slate-900 dark:text-white">
               Raftar Typing
             </strong>
             , our goal is simple: give every student clean, fast, and
             exam-focused{" "}
-            <strong className="font-semibold text-slate-900 dark:text-white">
+            <strong className="font-bold text-slate-900 dark:text-white">
               typing paragraph
             </strong>{" "}
             practice without distractions.
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 text-sm font-bold shadow-md shadow-indigo-500/20 transition-colors"
-            >
-              <span>Start Typing Practice</span>
-              <ArrowRightIcon className="w-4 h-4" />
-            </Link>
-            <a
-              href="https://dhivixa.blogspot.com/?m=1#about"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border-[1.5px] border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-            >
-              <span>Visit Dhivixa Technologies</span>
-              <span aria-hidden="true" className="text-xs">
-                ↗
-              </span>
-            </a>
+          <div className="pt-3 space-y-3">
+            <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Select Language to Start Typing
+            </div>
+
+            {/* Compact EN / HI Typing Cards matching the Home screen style */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl">
+              <Link
+                href="/"
+                className="group flex items-center justify-between gap-3 rounded-2xl border-2 border-slate-300/95 dark:border-slate-700 bg-white dark:bg-slate-950/70 px-4 py-3 shadow-[0_8px_20px_-8px_rgba(15,23,42,0.18)] dark:shadow-none hover:-translate-y-0.5 hover:border-blue-500 dark:hover:border-blue-500 hover:shadow-[0_12px_24px_-8px_rgba(37,99,235,0.28)] transition-all"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-9 h-9 rounded-xl bg-linear-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-sm shadow-blue-500/30 font-extrabold text-xs shrink-0">
+                    EN
+                  </div>
+                  <div className="min-w-0 leading-tight">
+                    <div className="text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                      English Typing
+                    </div>
+                    <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                      40 Levels • 30 WPM
+                    </div>
+                  </div>
+                </div>
+                <ArrowRightIcon className="w-4 h-4 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-0.5 transition-all shrink-0" />
+              </Link>
+
+              <Link
+                href="/"
+                className="group flex items-center justify-between gap-3 rounded-2xl border-2 border-slate-300/95 dark:border-slate-700 bg-white dark:bg-slate-950/70 px-4 py-3 shadow-[0_8px_20px_-8px_rgba(15,23,42,0.18)] dark:shadow-none hover:-translate-y-0.5 hover:border-orange-500 dark:hover:border-orange-500 hover:shadow-[0_12px_24px_-8px_rgba(249,115,22,0.28)] transition-all"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-9 h-9 rounded-xl bg-linear-to-br from-orange-500 to-rose-600 text-white flex items-center justify-center shadow-sm shadow-orange-500/30 font-mangal font-bold text-base shrink-0">
+                    अ
+                  </div>
+                  <div className="min-w-0 leading-tight">
+                    <div className="text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
+                      Hindi Typing
+                    </div>
+                    <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                      40 Levels • 25 WPM
+                    </div>
+                  </div>
+                </div>
+                <ArrowRightIcon className="w-4 h-4 text-slate-400 group-hover:text-orange-600 dark:group-hover:text-orange-400 group-hover:translate-x-0.5 transition-all shrink-0" />
+              </Link>
+            </div>
+
+            {/* Polished Dhivixa Technologies link */}
+            <div>
+              <a
+                href="https://dhivixa.blogspot.com/?m=1#about"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 rounded-xl border-[1.5px] border-indigo-300/90 dark:border-indigo-700/80 bg-linear-to-r from-indigo-50 via-white to-blue-50 dark:from-indigo-950/60 dark:via-slate-900 dark:to-slate-900 px-4 py-2 text-xs sm:text-sm font-bold text-indigo-700 dark:text-indigo-300 shadow-sm dark:shadow-none hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-md hover:shadow-indigo-500/15 transition-all"
+              >
+                <span className="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400 shrink-0" />
+                <span>Visit Dhivixa Technologies</span>
+                <span
+                  aria-hidden="true"
+                  className="text-xs leading-none text-indigo-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                >
+                  ↗
+                </span>
+              </a>
+            </div>
           </div>
         </section>
 

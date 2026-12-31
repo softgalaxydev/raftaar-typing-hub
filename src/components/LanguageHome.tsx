@@ -1,10 +1,50 @@
 "use client";
 
+import Link from "next/link";
 import { Language, QUALIFY_WPM, TypingResult } from "@/lib/types";
 import { getPassages } from "@/data/passages";
 import { ProgressMap } from "@/lib/storage";
 import { formatDateTime } from "@/lib/typingMetrics";
 import { ArrowRightIcon, HistoryIcon, ShieldCheckIcon } from "./Icons";
+
+// Fresh, uniquely phrased Home guide data (strictly below Recent Test History; richer than /about)
+const HOME_EXAM_CATEGORIES = [
+  {
+    label: "State, Police & Court Tests",
+    text: "UP Police Computer Operator, UP Police ASI Clerk, UPSSSC Junior Assistant, UPPSC APS, UPPSC RO/ARO, Bihar Beltron DEO, BSSC Inter Level, Allahabad High Court RO/ARO, Patna High Court Assistant, Bihar Civil Court Clerk, Jharkhand High Court Clerk, MP CPCT, MP High Court Assistant Grade 3, and CG High Court AG-3.",
+  },
+  {
+    label: "Central Govt & Defence Tests",
+    text: "SSC CGL, SSC CHSL, SSC Stenographer, CRPF HCM (strict Backspace Off practice), BSF HCM, CISF ASI & HCM, ITBP HCM, SSB HCM, RRB NTPC, EPFO SSA, NTA JNU / IGNOU Junior Assistant, AIIMS LDC / JAA, and Kendriya Vidyalaya (KVS) JSA.",
+  },
+  {
+    label: "Regional & State Clerk Tests",
+    text: "Rajasthan High Court LDC, RSSB LDC, RSMSSB Informatics Assistant (IA), DSSSB LDC / Junior Assistant, Delhi Police HCM, HSSC Clerk, UKSSSC Junior Assistant, and state secretariat clerk typing skill tests.",
+  },
+];
+
+const HOME_GUIDE_FAQS = [
+  {
+    q: "Do I need to pay or create an account to use Raftaar Typing Hub?",
+    a: "No. Everything on Raftaar Typing Hub — also found online under Raftar Typing Hub, RaftaarTypingHub, and RaftarTypingHub — stays completely open and free with zero registration, ads clutter, or subscription walls.",
+  },
+  {
+    q: "Can I adjust test timing and Backspace rules like a real exam hall?",
+    a: "Yes. Every session starts with a quick 5-minute default timer, while preset buttons (1, 2, 5, 10, 15, and 30 minutes) and a custom whole-minute selector up to 60 minutes let you match exact exam durations. You can also toggle Backspace between Disabled and Only Current Word.",
+  },
+  {
+    q: "Which competitive exams benefit from practicing these typing paragraphs?",
+    a: "Candidates preparing for Computer Operator Typing and skill tests such as SSC CGL, SSC CHSL, UP Police, UPSSSC Junior Assistant, UPPSC APS, MP CPCT, Allahabad High Court, Patna High Court, Bihar Beltron DEO, CRPF HCM, BSF HCM, RRB NTPC, EPFO SSA, Rajasthan LDC, DSSSB, and Delhi Police HCM can build real fluency here.",
+  },
+  {
+    q: "How does scoring calculate speed, accuracy, and qualification?",
+    a: "Speed tracks actual space-separated words typed per minute. Once a test ends, the report displays Gross Speed, Net WPM, Accuracy, Correct Words, Full Mistakes, Half Mistakes, Omissions, Backspace usage, and a color-coded passage breakdown. Passing benchmarks are 25 WPM in Hindi and 30 WPM in English.",
+  },
+  {
+    q: "Where are my past test results stored and who maintains this platform?",
+    a: "Your latest 30 attempts and best scores per level stay privately inside your own browser storage on your device. Raftaar Typing Hub is created and maintained by Dhivixa Technologies (Dhivixa) for learners in Raebareli and students across India.",
+  },
+];
 
 /**
  * Landing Home Screen — lets users pick English or Hindi Typing
@@ -260,6 +300,178 @@ export function LanguageHome({
           </div>
         </div>
       )}
+
+      {/* Minimal Editorial SEO Line + Default-Closed Guide (strictly below Recent Test History) */}
+      <section className="pt-5 border-t border-slate-300/70 dark:border-slate-800/80 space-y-2.5 text-center sm:text-left">
+        {/* Single subtle visible brand line — zero box, zero clutter */}
+        <p className="text-xs sm:text-[13px] font-medium text-slate-600 dark:text-slate-400 leading-relaxed">
+          <strong className="font-bold text-slate-800 dark:text-slate-200">
+            Raftaar Typing Hub
+          </strong>{" "}
+          is a free online Hindi &amp; English typing test &amp; practice
+          platform by{" "}
+          <strong className="font-semibold text-indigo-700 dark:text-indigo-400">
+            Dhivixa Technologies
+          </strong>{" "}
+          — also searched as{" "}
+          <span className="font-semibold text-slate-700 dark:text-slate-300">
+            Raftar Typing Hub
+          </span>
+          ,{" "}
+          <span className="font-semibold text-slate-700 dark:text-slate-300">
+            RaftaarTypingHub
+          </span>{" "}
+          &amp;{" "}
+          <span className="font-semibold text-slate-700 dark:text-slate-300">
+            RaftarTypingHub
+          </span>
+          .
+        </p>
+
+        {/* Detailed guide (open by default for maximum SEO visibility; users can collapse it) */}
+        <details open className="group">
+          <summary className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 cursor-pointer list-none select-none transition-colors">
+            <span>
+              Explore typing guide, features &amp; supported exams
+            </span>
+            <span
+              aria-hidden="true"
+              className="text-xs leading-none transition-transform duration-200 group-open:rotate-180"
+            >
+              ▾
+            </span>
+          </summary>
+
+          <div className="mt-4 pt-4 border-t border-slate-300/60 dark:border-slate-800/70 text-left space-y-5 text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">
+            {/* Unique rewritten overview */}
+            <p>
+              Whether you search for{" "}
+              <strong className="font-semibold text-slate-800 dark:text-slate-200">
+                Raftaar Typing
+              </strong>{" "}
+              or{" "}
+              <strong className="font-semibold text-slate-800 dark:text-slate-200">
+                Raftar Typing
+              </strong>
+              , this clean browser-based workspace built by{" "}
+              <strong className="font-semibold text-slate-800 dark:text-slate-200">
+                Dhivixa
+              </strong>{" "}
+              helps beginners and exam aspirants from{" "}
+              <strong className="font-semibold text-slate-800 dark:text-slate-200">
+                Raebareli
+              </strong>{" "}
+              and every part of India sharpen accuracy without distracting popups
+              or login barriers. Progress smoothly from basic home-row drills to
+              long, exam-style{" "}
+              <strong className="font-semibold text-slate-800 dark:text-slate-200">
+                typing paragraphs
+              </strong>{" "}
+              tailored for{" "}
+              <strong className="font-semibold text-slate-800 dark:text-slate-200">
+                Computer Operator Typing
+              </strong>{" "}
+              and clerical recruitment tests.
+            </p>
+
+            {/* 3-Column borderless editorial layout */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-1">
+              <div className="space-y-1.5">
+                <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-200">
+                  Lessons &amp; Timer Controls
+                </h2>
+                <p>
+                  Includes 80 unlocked levels — 20 Beginner and 20 Advance each
+                  in Hindi and English. Practice starts at a quick 5-minute
+                  default with presets (1, 2, 5, 10, 15, and 30 min) plus a
+                  custom stepper up to 60 minutes, seamless endless passage
+                  looping, live word highlight toggle, and paragraph-based Enter
+                  rules on multi-paragraph levels.
+                </p>
+              </div>
+              <div className="space-y-1.5">
+                <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-200">
+                  Metrics &amp; Qualifying Rules
+                </h2>
+                <p>
+                  Every completed session reports total words typed, correct
+                  words, omissions, full mistakes, half mistakes, backspace
+                  count, Gross Speed, Net WPM, and accuracy percentage alongside
+                  a complete passage comparison. Qualifying targets are{" "}
+                  <strong className="text-slate-800 dark:text-slate-200">
+                    25 WPM (Hindi)
+                  </strong>{" "}
+                  and{" "}
+                  <strong className="text-slate-800 dark:text-slate-200">
+                    30 WPM (English)
+                  </strong>
+                  , with your latest 30 tests saved locally on your device.
+                </p>
+              </div>
+              <div className="space-y-1.5">
+                <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-200">
+                  Practice Mindset
+                </h2>
+                <p>
+                  Real exam confidence comes from steady rhythm and clean
+                  accuracy rather than rushed guessing. Start with daily
+                  10-minute focus runs using Backspace Locked to eliminate
+                  repeated typos, track mistakes in your saved history, and
+                  switch to fullscreen mode whenever you want a calm test-hall
+                  experience in light or dark theme.
+                </p>
+              </div>
+            </div>
+
+            {/* Comprehensive clean prose exam directory (34 exams, zero pill clutter) */}
+            <div className="pt-3 border-t border-slate-200/80 dark:border-slate-800/70 space-y-2.5">
+              <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-200">
+                Supported Competitive &amp; Government Exams
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {HOME_EXAM_CATEGORIES.map((cat) => (
+                  <div key={cat.label} className="space-y-1">
+                    <h3 className="text-xs font-bold text-indigo-700 dark:text-indigo-400">
+                      {cat.label}
+                    </h3>
+                    <p>{cat.text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Clean inline Q&As */}
+            <div className="pt-3 border-t border-slate-200/80 dark:border-slate-800/70 space-y-2.5">
+              <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-200">
+                Common Questions
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3">
+                {HOME_GUIDE_FAQS.map((item) => (
+                  <div key={item.q} className="space-y-0.5">
+                    <h3 className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                      {item.q}
+                    </h3>
+                    <p>{item.a}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="text-slate-500 dark:text-slate-500">
+                Built with care by Dhivixa Technologies • Raebareli &amp; All India
+              </span>
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-1 font-bold text-indigo-700 dark:text-indigo-400 hover:underline underline-offset-2"
+              >
+                <span>Visit About page</span>
+                <ArrowRightIcon className="w-3 h-3" />
+              </Link>
+            </div>
+          </div>
+        </details>
+      </section>
     </div>
   );
 }

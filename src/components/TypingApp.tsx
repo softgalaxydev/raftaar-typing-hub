@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import {
   Language,
@@ -34,9 +33,9 @@ import { HistoryIcon, KeyboardIcon, MoonIcon, SunIcon } from "./Icons";
  */
 type ActiveView = "home" | "dashboard" | "typing" | "result" | "history";
 
-// Default test settings when the user opens the website (15 min, current-word backspace)
+// Default test settings when the user opens the website (5 min, current-word backspace)
 const DEFAULT_SETTINGS: TestSettings = {
-  durationMinutes: 15,
+  durationMinutes: 5,
   isCustomDuration: false,
   backspaceMode: "current-word",
   wordHighlight: true,
@@ -402,12 +401,6 @@ export function TypingApp() {
               </span>
 
               <div className="inline-flex flex-wrap items-center justify-center gap-2">
-                <Link
-                  href="/about"
-                  className="inline-flex items-center rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/70 px-3 py-1 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors"
-                >
-                  About
-                </Link>
                 <a
                   href="https://dhivixa.blogspot.com/?m=1#about"
                   target="_blank"

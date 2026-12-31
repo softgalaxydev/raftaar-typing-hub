@@ -105,7 +105,7 @@ export function LevelDashboard({
   const handleCustomToggle = () => {
     const parsed = parseInt(customMinutesInput, 10);
     const validMinutes =
-      Number.isFinite(parsed) && parsed >= 1 && parsed <= 60 ? parsed : 15;
+      Number.isFinite(parsed) && parsed >= 1 && parsed <= 60 ? parsed : 5;
     setCustomMinutesInput(String(validMinutes));
     onChangeSettings({
       ...settings,

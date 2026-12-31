@@ -18,7 +18,7 @@ const LEVEL_1_HOME_ROW_PASSAGE = [
  */
 const LEVEL_2_HOME_ROW_FULL_PASSAGE = Array.from(
   { length: 6 },
-  () => "ो ् ि ु ट च त क र प"
+  () => "ो े ् ि ु ट च त क र प"
 ).join(" ");
 
 /**
